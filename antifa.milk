@@ -1,0 +1,116 @@
+[Preset00]
+
+fRating=3.000000
+fGammaAdj=5.1
+fDecay=0.9
+fVideoEchoZoom=0.2
+fVideoEchoAlpha=0
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=1
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=1
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.5
+fWaveScale=1.0
+fWaveSmoothing=1
+fWaveParam=0.1
+fModWaveAlphaStart=0.7
+fModWaveAlphaEnd=1.3
+fWarpAnimSpeed=1
+fWarpScale=1
+fZoomExponent=1
+fShader=0
+zoom=1.0
+rot=0
+cx=0.5
+cy=0.5
+dx=0
+dy=0
+warp=0.2
+
+shapecode_0_enabled=1
+shapecode_0_sides=4
+shapecode_0_thickOutline=0
+shapecode_0_textured=1
+shapecode_0_image=antifalogo
+shapecode_0_x=0.5
+shapecode_0_y=0.5
+shapecode_0_rad=0.5
+shapecode_0_ang=0
+shapecode_0_tex_ang=0.1
+shapecode_0_tex_zoom=0.72
+shapecode_0_r=1
+shapecode_0_g=1
+shapecode_0_b=1
+shapecode_0_a=1
+shapecode_0_r2=1
+shapecode_0_g2=0
+shapecode_0_b2=1
+shapecode_0_a2=1
+shapecode_0_border_r=0
+shapecode_0_border_g=0
+shapecode_0_border_b=0
+shapecode_0_border_a=0
+shape_0_per_frame1=rad = if(above(bass, 1.2), rad + bass_att * 0.01, rad);
+
+shapecode_1_enabled=1
+shapecode_1_sides=4
+shapecode_1_additive=0
+shapecode_1_thickOutline=0
+shapecode_1_textured=1
+shapecode_1_x=0.37
+shapecode_1_y=0.5
+shapecode_1_rad=0.806533
+shapecode_1_ang=3.644249
+shapecode_1_tex_ang=0
+shapecode_1_tex_zoom=0.6
+shapecode_1_r=1
+shapecode_1_g=1
+shapecode_1_b=1
+shapecode_1_a=0.6
+shapecode_1_r2=1
+shapecode_1_g2=1
+shapecode_1_b2=1
+shapecode_1_a2=0
+shapecode_1_border_r=1
+shapecode_1_border_g=1
+shapecode_1_border_b=1
+shapecode_1_border_a=0
+shape_1_init1=t1 = rand(100)*0.01;
+shape_1_init2=t2 = rand(100)*0.01;
+shape_1_per_frame1=x = x + 0.05*sin(time*1.25+3);
+shape_1_per_frame2=y = y + 0.03*sin(time*1.49+3);
+shape_1_per_frame3=ang = time*(0.3 + 0.1*t1);
+shape_1_per_frame4=rad = rad * (0.9 + 0.2*t2);
+
+per_frame_1=vol = 0.01*(bass_att + mid_att + treb_att);
+per_frame_2=ob_r = .6+.4*sin(time);
+per_frame_3=ob_g = 0;
+per_frame_4=ob_b = 0;
+per_frame_5=rot = 0.1*(1 - bass_att)*above(bass_att,1);
+per_frame_6=warp = 0.5 + 0.9*(1 - vol);
+per_frame_7=mv_a = 10;
+per_frame_8=mv_x = 5;
+per_frame_9=mv_y = 5;
+per_frame_10=mv_r = 1;
+per_frame_11=mv_g = 1;
+per_frame_12=mv_b = 1;
+per_frame_13=mv_l = 5;
+per_frame_14=mv_dy = .2*sin(time*.222);
+per_frame_15=mv_dx = .2*cos(time*.777);
+per_frame_init_1=wr1 = 1 + int(rand(0.404));
+per_frame_init_2=wg1 = 1 + int(rand(0.446));
+per_frame_init_3=wb1 = 1 + int(rand(0.465));
+per_frame_init_4=wr2 = 1 + int(rand(0.454));
+per_frame_init_5=wg2 = 1 + int(rand(0.489));
+per_frame_init_6=wb2 = 1 + int(rand(0.432));
+per_frame_init_7=ws = int(rand(1));

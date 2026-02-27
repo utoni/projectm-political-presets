@@ -1,0 +1,104 @@
+[Preset00]
+
+fRating=3.000000
+fGammaAdj=5.1
+fDecay=0.9
+fVideoEchoZoom=0.710682
+fVideoEchoAlpha=0.00000
+nWaveMode=1
+bWaveDots=0
+bMaximizeWaveColor=0
+bTexWrap=0
+warp=0.25
+sx=1
+sy=1
+wave_r=0.35
+wave_g=0.35
+wave_b=0.75
+
+shapecode_0_enabled=1
+shapecode_0_sides=4
+shapecode_0_thickOutline=0
+shapecode_0_textured=1
+shapecode_0_image=antifalogo
+shapecode_0_x=0.5
+shapecode_0_y=0.5
+shapecode_0_rad=0.5
+shapecode_0_ang=0
+shapecode_0_tex_ang=0.1
+shapecode_0_tex_zoom=0.72
+shapecode_0_r=1
+shapecode_0_g=1
+shapecode_0_b=1
+shapecode_0_a=1
+shapecode_0_r2=1
+shapecode_0_g2=0
+shapecode_0_b2=1
+shapecode_0_a2=1
+shapecode_0_border_r=0
+shapecode_0_border_g=0
+shapecode_0_border_b=0
+shapecode_0_border_a=0
+
+shape_0_per_frame1=rad = if(above(bass, 1.2), rad + bass_att * 0.01, rad);
+
+per_frame_init_1=mv_x=64;mv_y=48;
+per_frame_init_2=nut=0;
+per_frame_init_3=stp=0;stq=0;
+per_frame_init_4=rtp=0;rtq=0;
+per_frame_init_5=wvr=0;
+per_frame_init_6=decay=0;
+per_frame_init_7=dcsp=0
+per_frame_init_8=
+per_frame_1=decay=0.98;
+per_frame_2=zoom=1.002;
+per_frame_3=
+per_frame_4=q1=time*0.9;
+per_frame_5=
+per_frame_6=
+per_frame_7=
+per_frame_8=
+warp_1=`#define MyGet GetPixel //GetBlur1
+warp_2=`shader_body
+warp_3=`{
+warp_4=`    // GROW EFFECT - bright pixels spread radially outward.
+warp_5=`    // BE CAREFUL - this can really thrash the texture cache! (SLOW)
+warp_6=`    float grad_rad = 3.5;  //TWEAK
+warp_7=`    float str = 2.8;      //TWEAK
+warp_8=`    float3 d = float3(texsize.zw, 0) * grad_rad;
+warp_9=`    float4 lums = 0;
+warp_10=`    lums.x = lum( MyGet(uv + texsize.zw*d.xz) );
+warp_11=`    lums.y = lum( MyGet(uv - texsize.zw*d.xz) );
+warp_12=`    lums.z = lum( MyGet(uv + texsize.zw*d.zy) );
+warp_13=`    lums.w = lum( MyGet(uv - texsize.zw*d.zy) );
+warp_14=`    float2 grad = float2(lums.x-lums.y, lums.z-lums.w)*str*1000/grad_rad;
+warp_15=`    grad = (saturate(grad*0.5+0.5)*2-1)*1.4;
+warp_16=`    // sample previous frame
+warp_17=`    ret = tex2D( sampler_fc_main, uv + grad*texsize.zw ).xyz;
+warp_18=`
+warp_19=`    // darken (decay) over time
+warp_20=`    ret *= 0.965; //or try: ret -= 0.004;
+warp_21=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    uv = 0.05 + 0.9*uv;
+comp_4=`
+comp_5=`    // equivalent of a laplacian: [center*4 - each of the 4 neighbors*1]
+comp_6=`    ret = 0;
+comp_7=`    ret += tex2D(sampler_main, uv ).xyz*4;
+comp_8=`    ret -= GetBlur1(uv)*4;
+comp_9=`ret *= -1;
+comp_10=`
+comp_11=`    // little bit of noise:
+comp_12=`    //ret *= 1 + 0.12*(tex2D(sampler_noise_lq, rand_frame.xy 
+comp_13=`    //       + uv*texsize.xy*texsize_noise_lq.zw).xxx*2-1);
+comp_14=` 
+comp_15=`    // palettize:
+comp_16=`    ret = pow(ret, float3(0.5, 0.5, 0.7));
+comp_17=`
+comp_18=`    ret = (ret-0.1)*1.1;
+comp_19=`   
+comp_20=`    //ret.xyz *= 2; // a little bit of overbright
+comp_21=`}
+comp_22=`
+comp_23=`
